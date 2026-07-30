@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FlowAI — Produktivitas berbasis AI yang mengubah cara kamu bekerja. Otomatiskan tugas, fokus pada hal yang penting, capai lebih banyak." />
+  <meta property="og:title" content="FlowAI — Work Smarter, Not Harder" />
+  <meta property="og:description" content="AI productivity platform yang membantu tim modern bekerja lebih cerdas dan efisien." />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://flowai.app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>FlowAI — Work Smarter, Not Harder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="#" class="nav-logo" aria-label="FlowAI Home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+          <path d="M9 16.5L13.5 21L23 11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>FlowAI</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#features" class="nav-link">Fitur</a></li>
+        <li><a href="#how-it-works" class="nav-link">Cara Kerja</a></li>
+        <li><a href="#testimonials" class="nav-link">Testimoni</a></li>
+        <li><a href="#pricing" class="nav-link">Harga</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="#" class="btn btn-ghost">Masuk</a>
+        <a href="#pricing" class="btn btn-primary">Coba Gratis</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero" aria-labelledby="hero-headline">
+      <div class="hero-bg-blur" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-badge animate-fade-in-up">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1L10.2 5.5L15 6.2L11.5 9.6L12.4 14.4L8 12.1L3.6 14.4L4.5 9.6L1 6.2L5.8 5.5L8 1Z" fill="#fbbf24"/>
+          </svg>
+          Baru: FlowAI v2.0 dengan AI Agent — <a href="#">Pelajari lebih lanjut &rarr;</a>
+        </div>
+
+        <h1 class="hero-headline animate-fade-in-up" id="hero-headline" style="animation-delay: 0.1s">
+          Kerja Lebih Cerdas<br />
+          <span class="gradient-text">Dengan Kekuatan AI</span>
+        </h1>
+
+        <p class="hero-subheadline animate-fade-in-up" style="animation-delay: 0.2s">
+          FlowAI mengotomatiskan tugas berulang, menyortir prioritas, dan membantu tim kamu
+          mencapai lebih banyak hal — tanpa burnout. Tingkatkan produktivitas hingga <strong>3x lipat</strong>
+          dalam 30 hari pertama.
+        </p>
+
+        <div class="hero-actions animate-fade-in-up" style="animation-delay: 0.3s">
+          <a href="#pricing" class="btn btn-primary btn-large">
+            Mulai Gratis 14 Hari
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#how-it-works" class="btn btn-secondary btn-large">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 7L13 10L8 13V7Z" fill="currentColor"/>
+            </svg>
+            Lihat Demo
+          </a>
+        </div>
+
+        <p class="hero-social-proof animate-fade-in-up" style="animation-delay: 0.4s">
+          Dipercaya oleh <strong>12.000+</strong> tim produktif di seluruh Indonesia
+        </p>
+
+        <!-- Mock UI Screenshot -->
+        <div class="hero-mockup animate-fade-in-up" style="animation-delay: 0.5s" aria-label="FlowAI dashboard preview">
+          <div class="mockup-bar">
+            <span class="mockup-dot" style="background:#ff5f57"></span>
+            <span class="mockup-dot" style="background:#febc2e"></span>
+            <span class="mockup-dot" style="background:#28c840"></span>
+            <span class="mockup-url">app.flowai.app/dashboard</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-sidebar">
+              <div class="mockup-sidebar-item active"></div>
+              <div class="mockup-sidebar-item"></div>
+              <div class="mockup-sidebar-item"></div>
+              <div class="mockup-sidebar-item"></div>
+            </div>
+            <div class="mockup-main">
+              <div class="mockup-card wide">
+                <div class="mockup-label">Produktivitas Hari Ini</div>
+                <div class="mockup-bar-chart">
+                  <div class="bar" style="height:60%"></div>
+                  <div class="bar" style="height:80%"></div>
+                  <div class="bar" style="height:55%"></div>
+                  <div class="bar" style="height:90%"></div>
+                  <div class="bar active" style="height:75%"></div>
+                  <div class="bar" style="height:45%"></div>
+                  <div class="bar" style="height:70%"></div>
+                </div>
+              </div>
+              <div class="mockup-cards-row">
+                <div class="mockup-card">
+                  <div class="mockup-label">Tugas Selesai</div>
+                  <div class="mockup-value">24</div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-label">Waktu Fokus</div>
+                  <div class="mockup-value">6.5h</div>
+                </div>
+              </div>
+              <div class="mockup-card">
+                <div class="mockup-label">AI Insights</div>
+                <div class="mockup-lines">
+                  <div class="mockup-line"></div>
+                  <div class="mockup-line short"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LOGO BAR ========== -->
+    <section class="logo-bar" aria-label="Companies that trust FlowAI">
+      <div class="container">
+        <p class="logo-bar-label">Digunakan oleh tim di</p>
+        <div class="logo-bar-items">
+          <span class="logo-item">Tokopedia</span>
+          <span class="logo-item">Gojek</span>
+          <span class="logo-item">Traveloka</span>
+          <span class="logo-item">Bukalapak</span>
+          <span class="logo-item">Ruangguru</span>
+          <span class="logo-item">Koinworks</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="features section" id="features" aria-labelledby="features-headline">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">Fitur Unggulan</span>
+          <h2 id="features-headline">Semua yang kamu butuhkan<br />untuk produktivitas maksimal</h2>
+          <p>Dari otomatisasi tugas hingga analitik tim mendalam — FlowAI hadir lengkap untuk mendukung cara kerja modern kamu.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card glass-card animate-on-scroll">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 3C8 3 3 8 3 14C3 20 8 25 14 25C20 25 25 20 25 14" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M19 3L25 3L25 9" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 3L18 10" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="3" fill="#6366f1"/>
+              </svg>
+            </div>
+            <h3>AI Task Automation</h3>
+            <p>Biarkan AI mengidentifikasi dan mengotomatiskan tugas berulang. Hemat rata-rata 2 jam per hari per anggota tim.</p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card glass-card animate-on-scroll" style="animation-delay:0.1s">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="3" y="7" width="22" height="16" rx="3" stroke="#8b5cf6" stroke-width="2.2"/>
+                <path d="M9 3L19 3" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M9 13H19M9 17H15" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Smart Priority Engine</h3>
+            <p>AI kami menganalisis deadline, bobot pekerjaan, dan kapasitas tim untuk menyusun prioritas secara otomatis dan akurat.</p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card glass-card animate-on-scroll" style="animation-delay:0.2s">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="5" stroke="#06b6d4" stroke-width="2.2"/>
+                <circle cx="20" cy="18" r="5" stroke="#06b6d4" stroke-width="2.2"/>
+                <path d="M14 14L16 16" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Team Collaboration Hub</h3>
+            <p>Ruang kerja terpadu untuk seluruh tim. Komentar, mention, dan real-time update — semua di satu tempat tanpa switching app.</p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card glass-card animate-on-scroll">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M4 20L10 14L14 18L20 10L24 14" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="3" y="3" width="22" height="22" rx="3" stroke="#10b981" stroke-width="2.2"/>
+              </svg>
+            </div>
+            <h3>Deep Work Analytics</h3>
+            <p>Laporan mendalam tentang pola kerja tim, waktu fokus, dan bottleneck produktivitas — dengan rekomendasi AI yang actionable.</p>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="feature-card glass-card animate-on-scroll" style="animation-delay:0.1s">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 4V14L19 19" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="14" cy="14" r="11" stroke="#f59e0b" stroke-width="2.2"/>
+              </svg>
+            </div>
+            <h3>Focus Timer &amp; Flow Mode</h3>
+            <p>Pomodoro timer terintegrasi dengan mode fokus yang memblokir distraksi dan melacak sesi deep work kamu secara otomatis.</p>
+          </article>
+
+          <!-- Feature 6 -->
+          <article class="feature-card glass-card animate-on-scroll" style="animation-delay:0.2s">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M6 12C6 12 8 7 14 7C20 7 22 12 22 12" stroke="#ec4899" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="3" y="12" width="7" height="9" rx="2" stroke="#ec4899" stroke-width="2.2"/>
+                <rect x="18" y="12" width="7" height="9" rx="2" stroke="#ec4899" stroke-width="2.2"/>
+              </svg>
+            </div>
+            <h3>Integrasi 200+ Tools</h3>
+            <p>Hubungkan FlowAI dengan Slack, Notion, Google Workspace, Jira, dan 200+ aplikasi lain yang sudah kamu gunakan hari ini.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="how-it-works section" id="how-it-works" aria-labelledby="hiw-headline">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">Cara Kerja</span>
+          <h2 id="hiw-headline">Mulai produktif dalam<br />3 langkah sederhana</h2>
+          <p>Tidak perlu konfigurasi rumit. FlowAI langsung siap digunakan dalam hitungan menit.</p>
+        </div>
+
+        <div class="steps-container">
+          <div class="step animate-on-scroll">
+            <div class="step-number" aria-hidden="true">01</div>
+            <div class="step-content">
+              <h3>Hubungkan Alat Kerjamu</h3>
+              <p>Integrasikan FlowAI dengan tools yang sudah kamu pakai — Google Calendar, Slack, Notion, atau Trello. Setup selesai dalam 5 menit tanpa coding.</p>
+            </div>
+            <div class="step-visual glass-card" aria-hidden="true">
+              <div class="step-icon-row">
+                <span class="step-app-icon">📅</span>
+                <span class="step-app-icon">💬</span>
+                <span class="step-app-icon">📝</span>
+                <span class="step-connector">→</span>
+                <span class="step-app-icon main">✦</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step animate-on-scroll" style="animation-delay:0.15s">
+            <div class="step-number" aria-hidden="true">02</div>
+            <div class="step-content">
+              <h3>AI Pelajari Pola Kerjamu</h3>
+              <p>Selama 7 hari pertama, AI kami menganalisis ritme kerja timmu — kapan puncak produktivitas, jenis tugas apa yang sering terlambat, dan di mana energi paling terkuras.</p>
+            </div>
+            <div class="step-visual glass-card" aria-hidden="true">
+              <div class="step-ai-visual">
+                <div class="ai-pulse"></div>
+                <span class="ai-label">AI Learning...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step animate-on-scroll" style="animation-delay:0.3s">
+            <div class="step-number" aria-hidden="true">03</div>
+            <div class="step-content">
+              <h3>Nikmati Produktivitas Optimal</h3>
+              <p>Terima rekomendasi harian yang dipersonalisasi, jadwal otomatis yang disesuaikan dengan energimu, dan laporan mingguan yang membuatmu terus berkembang.</p>
+            </div>
+            <div class="step-visual glass-card" aria-hidden="true">
+              <div class="step-result">
+                <div class="result-stat">
+                  <span class="result-number">3x</span>
+                  <span class="result-label">Lebih Produktif</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="testimonials section" id="testimonials" aria-labelledby="testimonials-headline">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">Testimoni</span>
+          <h2 id="testimonials-headline">Tim yang sudah merasakan<br />perbedaannya</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card glass-card animate-on-scroll">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              <p>"FlowAI literally mengubah cara kerja tim kami. Sebelumnya kami selalu struggle dengan deadline, sekarang kami punya bandwidth untuk proyek strategis yang selama ini terabaikan. ROI-nya jelas terasa di bulan pertama."</p>
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">RD</div>
+              <div class="author-info">
+                <strong>Rizky Darmawan</strong>
+                <span>Head of Product, Startup Fintech Jakarta</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass-card animate-on-scroll" style="animation-delay:0.1s">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              <p>"Sebagai founder yang handle banyak hal sekaligus, FlowAI seperti punya asisten pribadi yang selalu tahu apa yang harus saya kerjakan selanjutnya. Fitur AI Priority-nya luar biasa akurat dan menghemat banyak waktu pengambilan keputusan."</p>
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #ec4899, #8b5cf6)" aria-hidden="true">SA</div>
+              <div class="author-info">
+                <strong>Sari Anggraini</strong>
+                <span>Co-Founder &amp; CEO, EdTech Startup</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass-card animate-on-scroll" style="animation-delay:0.2s">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              <p>"Tim engineering kami dari 8 orang kini bisa deliver fitur 40% lebih cepat. FlowAI membantu kami menghilangkan meeting yang tidak perlu, mengidentifikasi blocker lebih awal, dan menjaga semua orang tetap aligned tanpa micromanagement."</p>
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #10b981, #06b6d4)" aria-hidden="true">BP</div>
+              <div class="author-info">
+                <strong>Budi Prasetyo</strong>
+                <span>Engineering Manager, E-commerce Platform</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRICING ========== -->
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-headline">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">Harga</span>
+          <h2 id="pricing-headline">Investasi terbaik untuk<br />produktivitas timmu</h2>
+          <p>Mulai gratis, upgrade kapan saja. Tanpa kartu kredit untuk 14 hari pertama.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free -->
+          <article class="pricing-card glass-card animate-on-scroll">
+            <div class="pricing-header">
+              <h3>Free</h3>
+              <div class="pricing-price">
+                <span class="price-amount">Rp 0</span>
+                <span class="price-period">/ bulan</span>
+              </div>
+              <p class="pricing-desc">Untuk individu yang baru memulai perjalanan produktivitas.</p>
+            </div>
+            <ul class="pricing-features" role="list">
+              <li><span class="check" aria-hidden="true">✓</span> 1 workspace</li>
+              <li><span class="check" aria-hidden="true">✓</span> Hingga 50 tugas aktif</li>
+              <li><span class="check" aria-hidden="true">✓</span> AI task suggestions (5x/hari)</li>
+              <li><span class="check" aria-hidden="true">✓</span> Focus timer dasar</li>
+              <li><span class="check" aria-hidden="true">✓</span> 3 integrasi aplikasi</li>
+              <li><span class="cross" aria-hidden="true">✗</span> <span class="muted">Team collaboration</span></li>
+              <li><span class="cross" aria-hidden="true">✗</span> <span class="muted">Analytics mendalam</span></li>
+            </ul>
+            <a href="#" class="btn btn-outline btn-full">Mulai Gratis</a>
+          </article>
+
+          <!-- Pro (highlighted) -->
+          <article class="pricing-card glass-card pricing-highlight animate-on-scroll" style="animation-delay:0.1s">
+            <div class="pricing-badge">Paling Populer</div>
+            <div class="pricing-header">
+              <h3>Pro</h3>
+              <div class="pricing-price">
+                <span class="price-amount">Rp 149K</span>
+                <span class="price-period">/ bulan</span>
+              </div>
+              <p class="pricing-desc">Untuk profesional dan freelancer yang ingin performa terbaik.</p>
+            </div>
+            <ul class="pricing-features" role="list">
+              <li><span class="check" aria-hidden="true">✓</span> 5 workspace</li>
+              <li><span class="check" aria-hidden="true">✓</span> Tugas tidak terbatas</li>
+              <li><span class="check" aria-hidden="true">✓</span> AI suggestions tidak terbatas</li>
+              <li><span class="check" aria-hidden="true">✓</span> Smart priority engine</li>
+              <li><span class="check" aria-hidden="true">✓</span> Focus analytics &amp; laporan</li>
+              <li><span class="check" aria-hidden="true">✓</span> 50 integrasi aplikasi</li>
+              <li><span class="check" aria-hidden="true">✓</span> Collaboration (hingga 3 orang)</li>
+            </ul>
+            <a href="#" class="btn btn-primary btn-full">Coba Pro Gratis 14 Hari</a>
+          </article>
+
+          <!-- Team -->
+          <article class="pricing-card glass-card animate-on-scroll" style="animation-delay:0.2s">
+            <div class="pricing-header">
+              <h3>Team</h3>
+              <div class="pricing-price">
+                <span class="price-amount">Rp 99K</span>
+                <span class="price-period">/ user / bulan</span>
+              </div>
+              <p class="pricing-desc">Untuk tim yang ingin produktivitas kolektif di level berikutnya.</p>
+            </div>
+            <ul class="pricing-features" role="list">
+              <li><span class="check" aria-hidden="true">✓</span> Workspace tidak terbatas</li>
+              <li><span class="check" aria-hidden="true">✓</span> Semua fitur Pro</li>
+              <li><span class="check" aria-hidden="true">✓</span> Team analytics &amp; insights</li>
+              <li><span class="check" aria-hidden="true">✓</span> Admin dashboard</li>
+              <li><span class="check" aria-hidden="true">✓</span> 200+ integrasi + API akses</li>
+              <li><span class="check" aria-hidden="true">✓</span> Priority support 24/7</li>
+              <li><span class="check" aria-hidden="true">✓</span> SSO &amp; keamanan enterprise</li>
+            </ul>
+            <a href="#" class="btn btn-outline btn-full">Hubungi Sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="faq section" id="faq" aria-labelledby="faq-headline">
+      <div class="container faq-container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">FAQ</span>
+          <h2 id="faq-headline">Pertanyaan yang sering ditanyakan</h2>
+        </div>
+
+        <div class="faq-list" role="list">
+
+          <div class="faq-item animate-on-scroll" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+              <span>Apakah saya perlu kartu kredit untuk trial?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer" id="faq-answer-1" hidden>
+              <p>Tidak sama sekali. Trial 14 hari FlowAI Pro tidak memerlukan kartu kredit. Kamu cukup daftar dengan email, dan langsung bisa menggunakan semua fitur Pro. Setelah 14 hari, kamu bisa pilih paket berbayar atau downgrade ke Free.</p>
+            </div>
+          </div>
+
+          <div class="faq-item animate-on-scroll" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+              <span>Seberapa aman data saya di FlowAI?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer" id="faq-answer-2" hidden>
+              <p>Keamanan data adalah prioritas utama kami. FlowAI menggunakan enkripsi AES-256 untuk data saat istirahat dan TLS 1.3 untuk data dalam transit. Server kami berlokasi di Indonesia dan Singapura, memenuhi regulasi PDPA. Kami juga melakukan audit keamanan rutin oleh pihak ketiga.</p>
+            </div>
+          </div>
+
+          <div class="faq-item animate-on-scroll" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+              <span>Bisakah saya membatalkan langganan kapan saja?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer" id="faq-answer-3" hidden>
+              <p>Ya, kamu bisa cancel kapan saja tanpa denda atau biaya tambahan. Setelah cancel, akun kamu tetap aktif hingga akhir periode tagihan yang sudah dibayar. Data kamu aman dan bisa diexport kapan saja.</p>
+            </div>
+          </div>
+
+          <div class="faq-item animate-on-scroll" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+              <span>Apakah FlowAI tersedia dalam Bahasa Indonesia?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer" id="faq-answer-4" hidden>
+              <p>Ya! FlowAI sepenuhnya tersedia dalam Bahasa Indonesia. AI kami juga dapat memahami dan merespons dalam Bahasa Indonesia, sehingga kamu bisa berinteraksi dengan natural. Kami juga mendukung English dan akan segera menambahkan bahasa lainnya.</p>
+            </div>
+          </div>
+
+          <div class="faq-item animate-on-scroll" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+              <span>Berapa lama AI perlu waktu untuk belajar pola kerja saya?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer" id="faq-answer-5" hidden>
+              <p>AI FlowAI mulai memberikan rekomendasi dasar sejak hari pertama. Dalam 7 hari, model sudah cukup mengenal pola kerjamu. Setelah 30 hari, rekomendasinya jauh lebih akurat dan personal. Semakin sering kamu menggunakannya, semakin cerdas AI-nya.</p>
+            </div>
+          </div>
+
+          <div class="faq-item animate-on-scroll" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+              <span>Apakah ada diskon untuk startup atau pelajar?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer" id="faq-answer-6" hidden>
+              <p>Tentu! Kami memberikan diskon 50% untuk startup yang terdaftar di program akselerator rekanan kami, dan diskon 70% untuk pelajar/mahasiswa dengan email institusi yang valid. Hubungi tim kami di hello@flowai.app untuk informasi lebih lanjut.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA BANNER ========== -->
+    <section class="cta-banner section" aria-labelledby="cta-headline">
+      <div class="container">
+        <div class="cta-box glass-card animate-on-scroll">
+          <h2 id="cta-headline">Siap mengubah cara kerjamu?</h2>
+          <p>Bergabunglah dengan 12.000+ profesional yang sudah merasakan dampak FlowAI. Mulai gratis hari ini.</p>
+          <div class="cta-actions">
+            <a href="#pricing" class="btn btn-primary btn-large">Mulai 14 Hari Gratis</a>
+            <a href="mailto:hello@flowai.app" class="btn btn-ghost btn-large">Hubungi Tim Kami</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" aria-label="FlowAI">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="url(#footer-logo-grad)"/>
+              <path d="M9 16.5L13.5 21L23 11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="footer-logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6366f1"/>
+                  <stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>FlowAI</span>
+          </a>
+          <p>Platform produktivitas AI untuk tim modern Indonesia. Kerja lebih cerdas, capai lebih banyak.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter FlowAI" class="social-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn FlowAI" class="social-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram FlowAI" class="social-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Product links">
+          <h4>Produk</h4>
+          <ul role="list">
+            <li><a href="#">Fitur</a></li>
+            <li><a href="#">Harga</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#">Roadmap</a></li>
+            <li><a href="#">Status System</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Company links">
+          <h4>Perusahaan</h4>
+          <ul role="list">
+            <li><a href="#">Tentang Kami</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Karir <span class="footer-badge">Hiring!</span></a></li>
+            <li><a href="#">Press Kit</a></li>
+            <li><a href="#">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Legal links">
+          <h4>Legal &amp; Support</h4>
+          <ul role="list">
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat &amp; Ketentuan</a></li>
+            <li><a href="#">Keamanan Data</a></li>
+            <li><a href="#">Pusat Bantuan</a></li>
+            <li><a href="#">Komunitas</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 FlowAI Technologies Pte. Ltd. Dibuat dengan ❤️ di Jakarta, Indonesia.</p>
+        <p>hello@flowai.app &nbsp;|&nbsp; +62 21 1234 5678</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

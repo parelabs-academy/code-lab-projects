@@ -1,0 +1,765 @@
+/* ==========================================================
+   WeatherNow — Stylesheet
+   Dark theme, glassmorphism, mobile-first
+   ========================================================== */
+
+/* ---------- 1. Custom Properties ---------- */
+:root {
+  --bg-from:       #0f0c29;
+  --bg-via:        #1a1040;
+  --bg-to:         #1e1b4b;
+
+  --glass-bg:      rgba(255, 255, 255, 0.05);
+  --glass-hover:   rgba(255, 255, 255, 0.09);
+  --glass-border:  rgba(255, 255, 255, 0.10);
+  --glass-strong:  rgba(255, 255, 255, 0.16);
+
+  --accent-blue:   #60a5fa;
+  --accent-purple: #a78bfa;
+  --accent-cyan:   #67e8f9;
+  --accent-green:  #34d399;
+  --accent-yellow: #fbbf24;
+  --accent-orange: #fb923c;
+  --accent-red:    #f87171;
+
+  --text:          #f1f5f9;
+  --text-muted:    #94a3b8;
+  --text-faint:    #475569;
+
+  --sidebar-width: 340px;
+
+  --radius-sm:  6px;
+  --radius-md:  14px;
+  --radius-lg:  22px;
+  --radius-xl:  28px;
+  --radius-full: 9999px;
+
+  --transition: 250ms ease;
+  --transition-fast: 150ms ease;
+}
+
+/* ---------- 2. Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: linear-gradient(135deg, var(--bg-from), var(--bg-via), var(--bg-to));
+  min-height: 100dvh;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Fixed background regardless of scroll */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, var(--bg-from), var(--bg-via) 50%, var(--bg-to));
+  z-index: -1;
+}
+
+a { color: var(--accent-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul, ol { list-style: none; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 3. Layout ---------- */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+@media (min-width: 768px) {
+  .app-wrapper {
+    flex-direction: row;
+    min-height: 100dvh;
+  }
+}
+
+/* ---------- 4. Sidebar ---------- */
+.sidebar {
+  width: 100%;
+  background: rgba(10, 8, 35, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 1.5rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    border-bottom: none;
+    border-right: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 2rem 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-strong) transparent;
+  }
+}
+
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+}
+
+/* ---------- 5. App Header ---------- */
+.app-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- 6. Search ---------- */
+.search-box {
+  position: relative;
+}
+
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.875rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 2.75rem 0.75rem 2.75rem;
+  font-size: 0.9375rem;
+  color: var(--text);
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.search-input::placeholder { color: var(--text-faint); }
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  background: var(--glass-hover);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+/* Clear button */
+.search-clear {
+  position: absolute;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.search-clear:hover {
+  background: var(--glass-hover);
+  color: var(--text);
+}
+
+/* Suggestions */
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: rgba(15, 12, 45, 0.96);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 100;
+  max-height: 240px;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.suggestion-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background var(--transition-fast);
+  border-radius: 0;
+}
+
+.suggestion-item:first-child { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.suggestion-item:last-child  { border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.suggestion-item:only-child  { border-radius: var(--radius-md); }
+
+.suggestion-item:hover,
+.suggestion-item[aria-selected="true"] {
+  background: var(--glass-hover);
+}
+
+.suggestion-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.suggestion-country {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  margin-top: 1px;
+}
+
+/* ---------- 7. Geo Button ---------- */
+.geo-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--accent-blue);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition-fast);
+}
+
+.geo-btn:hover {
+  background: var(--glass-hover);
+  border-color: rgba(96,165,250,0.35);
+  transform: translateY(-1px);
+}
+
+.geo-btn:active { transform: translateY(0); }
+
+.geo-btn.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.geo-btn svg {
+  flex-shrink: 0;
+}
+
+/* ---------- 8. Unit Toggle ---------- */
+.unit-toggle {
+  display: flex;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 3px;
+}
+
+.unit-btn {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: calc(var(--radius-md) - 2px);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.unit-btn.active {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: white;
+  box-shadow: 0 2px 12px rgba(96,165,250,0.35);
+}
+
+.unit-btn:not(.active):hover {
+  color: var(--text);
+  background: var(--glass-hover);
+}
+
+/* ---------- 9. Current Weather Card (sidebar) ---------- */
+.current-weather-card {
+  background: linear-gradient(135deg, rgba(96,165,250,0.12), rgba(167,139,250,0.12));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: all var(--transition);
+  flex: 1;
+}
+
+.cw-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  min-height: 160px;
+  color: var(--text-muted);
+}
+
+.cw-placeholder p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  max-width: 220px;
+}
+
+.placeholder-icon { font-size: 2.5rem; }
+
+/* Loaded state */
+.cw-city {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.cw-condition {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.cw-temp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.cw-emoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.cw-temp {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.cw-unit {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.cw-feels {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.cw-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.cw-meta-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 0.75rem;
+}
+
+.cw-meta-label {
+  font-size: 0.6875rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.cw-meta-value {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+/* ---------- 10. Error Box ---------- */
+.error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  background: rgba(248,113,113,0.12);
+  border: 1px solid rgba(248,113,113,0.3);
+  border-radius: var(--radius-md);
+  color: var(--accent-red);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  animation: slideIn 0.25s ease;
+}
+
+.error-box svg { flex-shrink: 0; margin-top: 1px; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 11. Main Content ---------- */
+.main-content {
+  flex: 1;
+  padding: 1.5rem 1.25rem;
+  position: relative;
+  min-height: 400px;
+}
+
+@media (min-width: 768px) {
+  .main-content {
+    padding: 2.5rem 2rem;
+    overflow-y: auto;
+  }
+}
+
+/* ---------- 12. Loading Overlay ---------- */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(15, 12, 45, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10;
+  border-radius: 0;
+}
+
+.loading-spinner svg {
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-text {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ---------- 13. Empty State ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 400px;
+  gap: 1rem;
+  color: var(--text-muted);
+}
+
+.empty-state-icon { font-size: 4rem; }
+
+.empty-state h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.empty-state p {
+  max-width: 360px;
+  line-height: 1.7;
+  font-size: 0.9375rem;
+}
+
+/* ---------- 14. Forecast Section ---------- */
+.forecast-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.forecast-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.forecast-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.forecast-location {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.875rem;
+}
+
+/* ---------- 15. Forecast Grid ---------- */
+.forecast-grid {
+  display: flex;
+  gap: 0.875rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-strong) transparent;
+}
+
+.forecast-grid::-webkit-scrollbar {
+  height: 4px;
+}
+.forecast-grid::-webkit-scrollbar-track { background: transparent; }
+.forecast-grid::-webkit-scrollbar-thumb {
+  background: var(--glass-strong);
+  border-radius: 2px;
+}
+
+@media (min-width: 1024px) {
+  .forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    overflow-x: visible;
+  }
+}
+
+/* Forecast Card */
+.forecast-card {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 0.875rem;
+  text-align: center;
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition-fast);
+  cursor: default;
+}
+
+.forecast-card:hover {
+  background: var(--glass-hover);
+  border-color: var(--glass-strong);
+  transform: translateY(-3px);
+}
+
+.forecast-card.today {
+  border-color: rgba(96,165,250,0.4);
+  background: rgba(96,165,250,0.08);
+}
+
+.fc-day {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.fc-day.today-label { color: var(--accent-blue); }
+
+.fc-emoji { font-size: 1.875rem; line-height: 1; }
+
+.fc-temp-range {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fc-temp-max {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.fc-temp-min {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.fc-condition {
+  font-size: 0.6875rem;
+  color: var(--text-faint);
+  line-height: 1.3;
+}
+
+/* ---------- 16. Weather Details ---------- */
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-label {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.875rem;
+}
+
+@media (min-width: 540px) {
+  .details-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .details-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.detail-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 1.125rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.detail-card:hover {
+  background: var(--glass-hover);
+  border-color: var(--glass-strong);
+}
+
+.detail-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-faint);
+}
+
+.detail-icon { font-size: 1.25rem; }
+
+.detail-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.detail-unit {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ---------- 17. Skeleton Loading ---------- */
+.skeleton-block {
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.06);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+/* ---------- 18. Data Attribution ---------- */
+.data-attribution {
+  padding-top: 1rem;
+  border-top: 1px solid var(--glass-border);
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* ---------- 19. Scrollbar Global ---------- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--glass-strong); border-radius: 3px; }
+
+/* ---------- 20. Selection ---------- */
+::selection {
+  background: rgba(96,165,250,0.35);
+  color: var(--text);
+}
+
+/* ---------- 21. Transitions on data load ---------- */
+.forecast-card,
+.detail-card {
+  animation: cardIn 0.4s ease both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Stagger forecast cards */
+.forecast-card:nth-child(1) { animation-delay: 0.00s; }
+.forecast-card:nth-child(2) { animation-delay: 0.04s; }
+.forecast-card:nth-child(3) { animation-delay: 0.08s; }
+.forecast-card:nth-child(4) { animation-delay: 0.12s; }
+.forecast-card:nth-child(5) { animation-delay: 0.16s; }
+.forecast-card:nth-child(6) { animation-delay: 0.20s; }
+.forecast-card:nth-child(7) { animation-delay: 0.24s; }
+
+/* ---------- 22. Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

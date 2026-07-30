@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Real-time weather app — search any city, get current conditions and 7-day forecast. Powered by Open-Meteo." />
+  <title>WeatherNow — Real-Time Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- ========== SIDEBAR / SEARCH PANEL ========== -->
+    <aside class="sidebar" id="sidebar" aria-label="Search panel">
+      <div class="sidebar-inner">
+
+        <header class="app-header">
+          <div class="app-logo">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="13" stroke="url(#logo-g)" stroke-width="2"/>
+              <path d="M8 16C8 16 9 12 14 12C19 12 20 16 20 16" stroke="url(#logo-g)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="14" cy="19" r="2.5" fill="url(#logo-g)"/>
+              <defs>
+                <linearGradient id="logo-g" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#60a5fa"/>
+                  <stop offset="1" stop-color="#a78bfa"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>WeatherNow</span>
+          </div>
+        </header>
+
+        <!-- Search -->
+        <div class="search-box" role="search">
+          <label for="search-input" class="sr-only">Search city</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12.5 12.5L16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search city..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search city"
+            />
+            <button
+              class="search-clear"
+              id="search-clear"
+              aria-label="Clear search"
+              hidden
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <!-- Suggestions dropdown -->
+          <ul
+            class="search-suggestions"
+            id="search-suggestions"
+            role="listbox"
+            aria-label="City suggestions"
+            hidden
+          ></ul>
+        </div>
+
+        <!-- Geolocation button -->
+        <button class="geo-btn" id="geo-btn" aria-label="Use my current location">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9 1V4M9 14V17M1 9H4M14 9H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Use My Location
+        </button>
+
+        <!-- Unit toggle -->
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button class="unit-btn active" id="unit-celsius" data-unit="C" aria-pressed="true">°C</button>
+          <button class="unit-btn" id="unit-fahrenheit" data-unit="F" aria-pressed="false">°F</button>
+        </div>
+
+        <!-- Current weather card (sidebar) -->
+        <div class="current-weather-card" id="current-weather-card" aria-live="polite" aria-atomic="true">
+          <div class="cw-placeholder">
+            <div class="placeholder-icon" aria-hidden="true">🌍</div>
+            <p>Search for a city or use your location to see the current weather.</p>
+          </div>
+        </div>
+
+        <!-- Error display -->
+        <div class="error-box" id="error-box" role="alert" aria-live="assertive" hidden>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M10 6V10M10 14H10.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span id="error-message"></span>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content" id="main-content" aria-label="Weather details">
+
+      <!-- Loading overlay -->
+      <div class="loading-overlay" id="loading-overlay" aria-hidden="true" hidden>
+        <div class="loading-spinner" aria-label="Loading weather data...">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="16" stroke="rgba(255,255,255,0.1)" stroke-width="4"/>
+            <path d="M20 4C28.837 4 36 11.163 36 20" stroke="url(#spin-g)" stroke-width="4" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="spin-g" x1="20" y1="4" x2="36" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#60a5fa"/>
+                <stop offset="1" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <p class="loading-text">Fetching weather data...</p>
+      </div>
+
+      <!-- Empty state (default) -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state-icon" aria-hidden="true">🌤️</div>
+        <h2>Your Weather Dashboard</h2>
+        <p>Search for any city in the world to see detailed weather information and a 7-day forecast.</p>
+      </div>
+
+      <!-- Forecast section — shown after data loads -->
+      <div class="forecast-section" id="forecast-section" hidden aria-label="7-day forecast">
+        <div class="forecast-header">
+          <h2>7-Day Forecast</h2>
+          <span class="forecast-location" id="forecast-location"></span>
+        </div>
+        <div class="forecast-grid" id="forecast-grid" role="list" aria-label="Daily forecast"></div>
+
+        <!-- Hourly highlights -->
+        <div class="weather-details" id="weather-details">
+          <h3 class="section-label">Today's Highlights</h3>
+          <div class="details-grid" id="details-grid"></div>
+        </div>
+
+        <!-- Attribution -->
+        <footer class="data-attribution">
+          <p>Weather data by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> &nbsp;|&nbsp; Geocoding by <a href="https://nominatim.openstreetmap.org" target="_blank" rel="noopener">Nominatim / OpenStreetMap</a></p>
+        </footer>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/api.js"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

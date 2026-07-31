@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --border: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-white text-gray-900 antialiased;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .container-app {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+  /* Lesson markdown prose */
+  .prose-lesson {
+    /* for lesson markdown */
+  }
+  .prose-lesson h1 {
+    @apply text-2xl font-bold mb-4 mt-6;
+  }
+  .prose-lesson h2 {
+    @apply text-xl font-semibold mb-3 mt-5;
+  }
+  .prose-lesson h3 {
+    @apply text-lg font-semibold mb-2 mt-4;
+  }
+  .prose-lesson p {
+    @apply mb-4 leading-relaxed text-gray-700;
+  }
+  .prose-lesson ul {
+    @apply list-disc list-inside mb-4 space-y-1 text-gray-700;
+  }
+  .prose-lesson ol {
+    @apply list-decimal list-inside mb-4 space-y-1 text-gray-700;
+  }
+  .prose-lesson code {
+    @apply bg-gray-100 text-blue-700 px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+  .prose-lesson pre {
+    @apply bg-gray-900 rounded-xl p-4 mb-4 overflow-x-auto;
+  }
+  .prose-lesson pre code {
+    @apply bg-transparent text-gray-200 text-sm;
+  }
+  .prose-lesson blockquote {
+    @apply border-l-4 border-blue-400 pl-4 italic text-gray-600 mb-4;
+  }
+  .prose-lesson a {
+    @apply text-blue-600 underline hover:text-blue-800;
+  }
+  .prose-lesson strong {
+    @apply font-semibold;
+  }
+  .prose-lesson table {
+    @apply w-full border-collapse text-sm mb-4;
+  }
+  .prose-lesson th {
+    @apply border border-gray-200 bg-gray-50 px-3 py-2 text-left font-semibold;
+  }
+  .prose-lesson td {
+    @apply border border-gray-200 px-3 py-2;
+  }
+}
+
+/* Scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes progress-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--progress-width);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}

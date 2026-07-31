@@ -14,7 +14,7 @@ export interface LessonSidebarProps {
   currentLessonId: string;
   completedLessonIds: string[];
   isEnrolled: boolean;
-  onLessonSelect: (lessonId: string) => void;
+  onLessonSelect: (_lessonId: string) => void;
   isOpen?: boolean; // mobile
   onClose?: () => void; // mobile
 }

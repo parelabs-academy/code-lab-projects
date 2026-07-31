@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyMidtransSignature } from "@/lib/midtrans";
 import { POINT_REWARDS } from "@/constants/points";
-import crypto from "crypto";
 
 interface MidtransNotification {
   order_id: string;

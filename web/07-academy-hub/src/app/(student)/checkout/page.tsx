@@ -12,11 +12,11 @@ declare global {
   interface Window {
     snap: {
       pay: (
-        token: string,
-        options: {
-          onSuccess: (result: unknown) => void;
-          onPending: (result: unknown) => void;
-          onError: (result: unknown) => void;
+        _token: string,
+        _options: {
+          onSuccess: (_result: unknown) => void;
+          onPending: (_result: unknown) => void;
+          onError: (_result: unknown) => void;
           onClose: () => void;
         },
       ) => void;

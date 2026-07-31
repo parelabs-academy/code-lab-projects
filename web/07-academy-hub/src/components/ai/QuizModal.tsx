@@ -22,7 +22,7 @@ export interface QuizModalProps {
   onClose: () => void;
   questions: QuizQuestion[];
   lessonTitle: string;
-  onComplete: (score: number, passed: boolean) => void;
+  onComplete: (_score: number, _passed: boolean) => void;
 }
 
 type QuizPhase = "answering" | "results";
@@ -44,7 +44,7 @@ export function QuizModal({
   const [isSubmitted, setIsSubmitted] = React.useState(false);
 
   const totalQuestions = questions.length;
-  const currentQuestion = questions[currentIndex];
+  const currentQuestion = questions[currentIndex]!;
   const isLastQuestion = currentIndex === totalQuestions - 1;
   const hasAnsweredCurrent = selectedAnswers[currentIndex] !== undefined;
 
@@ -299,7 +299,7 @@ export function QuizModal({
                         <p className="text-xs text-gray-500 mt-1">
                           Jawabanmu:{" "}
                           <span className="text-red-600 font-medium">
-                            {q.options[userAnswer] ?? "Tidak dijawab"}
+                            {userAnswer !== undefined ? (q.options[userAnswer] ?? "Tidak dijawab") : "Tidak dijawab"}
                           </span>
                         </p>
                       )}

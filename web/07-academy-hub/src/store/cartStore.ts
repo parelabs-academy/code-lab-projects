@@ -85,14 +85,14 @@ interface CartState {
    * Adds a course to the cart.
    * Silently ignores the operation if the course is already in the cart.
    */
-  addCourse: (course: CourseCard) => void;
+  addCourse: (_course: CourseCard) => void;
 
   /**
    * Removes a course from the cart by its ID.
    * If a point discount is applied and the remaining cart balance is insufficient,
    * the discount is automatically removed.
    */
-  removeCourse: (courseId: string) => void;
+  removeCourse: (_courseId: string) => void;
 
   /**
    * Removes all courses and resets the discount.
@@ -104,7 +104,7 @@ interface CartState {
    * The caller is responsible for verifying the user has sufficient points
    * before calling this action.
    */
-  applyPointDiscount: (discount: PointDiscount) => void;
+  applyPointDiscount: (_discount: PointDiscount) => void;
 
   /**
    * Removes the applied point discount without clearing the cart.

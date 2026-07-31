@@ -31,7 +31,7 @@ export function EnrolledCourseCard({
   // Find the first uncompleted lesson slug for "Lanjut Belajar"
   const learnLessonSlug =
     currentLessonSlug ??
-    (course.lessons.length > 0 ? course.lessons[0].slug : "intro");
+    (course.lessons.length > 0 ? course.lessons[0]!.slug : "intro");
 
   return (
     <div

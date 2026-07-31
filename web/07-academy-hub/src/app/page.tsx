@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { formatRupiah } from "@/lib/utils";
 import { ROUTES } from "@/constants/routes";
 
+export const dynamic = "force-dynamic";
+
 // Re-map for convenience
 const NAV = {
   COURSES: ROUTES.COURSES,

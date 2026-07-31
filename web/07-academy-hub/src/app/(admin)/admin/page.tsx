@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { formatRupiah } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Admin Dashboard" };
 
 async function getAdminStats() {
@@ -59,7 +61,7 @@ async function getAdminStats() {
   };
 }
 
-const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
+const STATUS_BADGE = {
   PENDING: { label: "Menunggu", cls: "bg-yellow-100 text-yellow-700" },
   SUCCESS: { label: "Berhasil", cls: "bg-green-100 text-green-700" },
   FAILED: { label: "Gagal", cls: "bg-red-100 text-red-600" },
@@ -233,7 +235,7 @@ export default async function AdminDashboardPage() {
               <tbody className="divide-y divide-slate-100">
                 {stats.recentTransactions.map((tx) => {
                   const badge =
-                    STATUS_BADGE[tx.status] ?? STATUS_BADGE.PENDING;
+                    STATUS_BADGE[tx.status as keyof typeof STATUS_BADGE] ?? STATUS_BADGE.PENDING;
                   return (
                     <tr key={tx.id} className="hover:bg-slate-50">
                       <td className="px-5 py-3.5">

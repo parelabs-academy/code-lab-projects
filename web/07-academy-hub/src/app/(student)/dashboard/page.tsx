@@ -5,7 +5,9 @@ import { getUserPoints } from "@/actions/points";
 import Link from "next/link";
 import Image from "next/image";
 import { ROUTES } from "@/constants/routes";
-import { formatRupiah, formatRelativeTime } from "@/lib/utils";
+import { formatRelativeTime } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = { title: "Dashboard" };
 
@@ -47,7 +49,6 @@ export default async function DashboardPage() {
 
   const {
     enrollments,
-    completedCourses,
     totalLessonsCompleted,
     pointsSummary,
     certificates,

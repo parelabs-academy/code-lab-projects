@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ROUTES } from "@/constants/routes";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Kursus Saya" };
 
 export default async function MyCoursesPage() {

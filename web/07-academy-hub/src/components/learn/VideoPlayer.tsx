@@ -42,10 +42,6 @@ function getYouTubeEmbedUrl(url: string): string | null {
   }
 }
 
-function isYouTubeUrl(url: string): boolean {
-  return getYouTubeEmbedUrl(url) !== null;
-}
-
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface VideoPlayerProps {

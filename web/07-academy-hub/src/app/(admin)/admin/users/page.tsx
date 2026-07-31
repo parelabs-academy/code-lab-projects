@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = { title: "Admin — Users" };
 
 interface PageProps {
@@ -142,7 +144,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 text-xs font-bold text-slate-600">
-                        {(user.name ?? user.email ?? "U")[0].toUpperCase()}
+                        {(user.name ?? user.email ?? "U").charAt(0).toUpperCase()}
                       </div>
                       <div>
                         <p className="font-medium text-slate-900">

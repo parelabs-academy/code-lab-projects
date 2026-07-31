@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 import { formatRupiah } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Kursus Saya — Mentor" };
 
 export default async function MentorCoursesPage() {

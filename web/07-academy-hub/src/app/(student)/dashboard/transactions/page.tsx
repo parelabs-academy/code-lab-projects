@@ -3,12 +3,11 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { formatRupiah } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Transaksi Saya" };
 
-const STATUS_BADGE: Record<
-  string,
-  { label: string; className: string }
-> = {
+const STATUS_BADGE = {
   PENDING: {
     label: "Menunggu",
     className: "bg-yellow-100 text-yellow-700",
@@ -94,7 +93,7 @@ export default async function TransactionsPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {transactions.map((tx) => {
-                  const badge = STATUS_BADGE[tx.status] ?? STATUS_BADGE.PENDING;
+                  const badge = STATUS_BADGE[tx.status as keyof typeof STATUS_BADGE] ?? STATUS_BADGE.PENDING;
                   return (
                     <tr key={tx.id} className="hover:bg-slate-50">
                       <td className="px-5 py-3.5">

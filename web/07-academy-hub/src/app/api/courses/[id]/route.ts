@@ -12,7 +12,7 @@ export async function GET(
       where: { id, status: "PUBLISHED" },
       include: {
         mentor: {
-          select: { id: true, name: true, image: true, bio: true },
+          select: { id: true, name: true, image: true, email: true },
         },
         lessons: {
           orderBy: { order: "asc" },

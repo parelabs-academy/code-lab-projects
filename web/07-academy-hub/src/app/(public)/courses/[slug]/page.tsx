@@ -6,6 +6,8 @@ import { getCourseBySlug } from "@/actions/course";
 import { formatRupiah } from "@/lib/utils";
 import { ROUTES } from "@/constants/routes";
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
@@ -118,7 +120,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-sm font-bold text-white">
-                    {(course.mentor.name ?? "M")[0]}
+                    {(course.mentor.name ?? "M").charAt(0)}
                   </div>
                 )}
               </div>
@@ -222,7 +224,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-xl font-bold text-white">
-                    {(course.mentor.name ?? "M")[0]}
+                    {(course.mentor.name ?? "M").charAt(0)}
                   </div>
                 )}
               </div>
@@ -230,11 +232,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 <h3 className="font-semibold text-slate-900">
                   {course.mentor.name}
                 </h3>
-                {course.mentor.bio && (
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                    {course.mentor.bio}
-                  </p>
-                )}
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                  {course.mentor.email}
+                </p>
               </div>
             </div>
           </section>

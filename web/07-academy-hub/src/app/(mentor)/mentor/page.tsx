@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 import { formatRupiah } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Dashboard Mentor" };
 
 export default async function MentorDashboardPage() {
@@ -202,7 +204,7 @@ export default async function MentorDashboardPage() {
                 className="flex items-center gap-4 px-5 py-3.5"
               >
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-600">
-                  {(enrollment.user.name ?? enrollment.user.email ?? "U")[0].toUpperCase()}
+                  {(enrollment.user.name ?? enrollment.user.email ?? "U").charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium text-slate-900">

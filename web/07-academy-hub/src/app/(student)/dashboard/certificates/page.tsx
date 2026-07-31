@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Sertifikat Saya" };
 
 export default async function CertificatesPage() {

@@ -5,6 +5,8 @@ import { getCourses } from "@/actions/course";
 import { ROUTES } from "@/constants/routes";
 import { formatRupiah } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Katalog Kursus",
   description: "Temukan kursus terbaik untuk akselerasi karier digitalmu.",
@@ -45,7 +47,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
   const sort = (params.sort as "newest" | "price_asc" | "price_desc" | "popular") ?? "newest";
   const page = Math.max(1, parseInt(params.page ?? "1", 10));
 
-  const { items: courses, pagination } = await getCourses({
+  const { items: courses, ...pagination } = await getCourses({
     search: search || undefined,
     level: level as "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | undefined || undefined,
     sort,

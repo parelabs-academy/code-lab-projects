@@ -13,7 +13,7 @@ export interface LessonNavigationProps {
   isCompleted: boolean;
   isMarkingComplete: boolean;
   onMarkComplete: () => void;
-  onNavigate: (lessonId: string) => void;
+  onNavigate: (_lessonId: string) => void;
   className?: string;
 }
 

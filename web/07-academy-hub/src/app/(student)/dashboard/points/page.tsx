@@ -3,6 +3,8 @@ import { getUserPoints } from "@/actions/points";
 import { REDEMPTION_TIERS } from "@/constants/points";
 import { formatRelativeTime } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Poin Saya" };
 
 export default async function PointsPage() {

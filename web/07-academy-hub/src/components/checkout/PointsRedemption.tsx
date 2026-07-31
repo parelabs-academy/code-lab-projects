@@ -22,7 +22,7 @@ const POINTS_OPTIONS: PointsOption[] = [
 export interface PointsRedemptionProps {
   balance: number; // user's current points balance
   selectedPoints: number; // currently selected points value
-  onSelect: (points: number, discountPercent: number) => void;
+  onSelect: (_points: number, _discountPercent: number) => void;
   coursePrice: number; // to display real-time discount amount
   className?: string;
 }
